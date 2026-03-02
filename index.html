@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Get Fit with Neha</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --black: #0a0a0a; --dark: #111; --card: #191919; --border: #272727;
+  --coral: #ff5733; --coral-dim: rgba(255,87,51,0.1); --coral-light: #ff7a5c;
+  --white: #f0f0f0; --muted: #7a7a7a; --green: #3dba78; --yellow: #f5c842;
+}
+body { background: var(--black); color: var(--white); font-family: 'DM Sans', sans-serif; min-height: 100vh; }
+.hidden { display: none !important; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 22px; border-radius: 8px; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; transition: all 0.18s; }
+.btn-primary { background: var(--coral); color: #fff; }
+.btn-primary:hover { background: var(--coral-light); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(255,87,51,0.3); }
+.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--white); }
+.btn-outline:hover { border-color: var(--coral); color: var(--coral); }
+.btn-sm { padding: 6px 14px; font-size: 12px; border-radius: 6px; }
+.btn-green { background: var(--green); color: #fff; }
+.btn-green:hover { opacity: 0.85; }
+.btn-danger { background: #c0392b; color: #fff; }
+.btn-danger:hover { opacity: 0.85; }
+input, select, textarea { width: 100%; background: #111; border: 1px solid var(--border); border-radius: 8px; color: var(--white); padding: 10px 14px; font-family: 'DM Sans', sans-serif; font-size: 14px; outline: none; transition: border-color 0.2s; }
+input:focus, select:focus, textarea:focus { border-color: var(--coral); }
+select option { background: #111; }
+label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 5px; letter-spacing: 0.8px; text-transform: uppercase; }
+.form-group { margin-bottom: 16px; }
+.tag { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 600; }
+.tag-pending { background: rgba(245,200,66,0.12); color: var(--yellow); }
+.tag-approved { background: rgba(61,186,120,0.12); color: var(--green); }
+.tag-rejected { background: rgba(192,57,43,0.12); color: #e74c3c; }
+
+/* PUBLIC */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; height: 64px; background: rgba(10,10,10,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+.nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--coral); }
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; cursor: pointer; transition: color 0.2s; }
+.nav-links a:hover { color: var(--white); }
+#hero { min-height: 100vh; display: flex; align-items: center; padding: 100px 48px 60px; position: relative; overflow: hidden; }
+#hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 65% 50%, rgba(255,87,51,0.07) 0%, transparent 65%); }
+.hero-content { max-width: 580px; position: relative; z-index: 1; }
+.hero-eyebrow { font-size: 11px; letter-spacing: 5px; text-transform: uppercase; color: var(--coral); margin-bottom: 18px; }
+.hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(70px, 11vw, 120px); line-height: 0.92; color: var(--white); margin-bottom: 26px; }
+.hero-title span { color: var(--coral); }
+.hero-subtitle { font-size: 16px; color: var(--muted); line-height: 1.75; margin-bottom: 38px; max-width: 440px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-bg { position: absolute; right: -30px; top: 50%; transform: translateY(-50%); font-family: 'Bebas Neue', sans-serif; font-size: clamp(140px, 20vw, 260px); color: rgba(255,87,51,0.035); line-height: 1; user-select: none; pointer-events: none; }
+.sec-label { font-size: 11px; letter-spacing: 5px; text-transform: uppercase; color: var(--coral); margin-bottom: 10px; }
+.sec-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(38px, 6vw, 64px); margin-bottom: 40px; line-height: 1; }
+#about { padding: 110px 48px; max-width: 1100px; margin: 0 auto; }
+.about-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 72px; align-items: start; }
+.about-photo { width: 100%; aspect-ratio: 3/4; background: var(--card); border-radius: 20px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; cursor: pointer; }
+.about-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(255,87,51,0.08), transparent 50%); pointer-events: none; }
+.about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 16px; font-size: 15px; }
+.about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+.about-stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+.about-stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 38px; color: var(--coral); line-height: 1; }
+.about-stat-lbl { font-size: 11px; color: var(--muted); margin-top: 3px; }
+#batches { padding: 110px 48px; background: var(--dark); }
+.batches-inner { max-width: 1000px; margin: 0 auto; }
+.batches-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 16px; }
+.batch-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px; transition: all 0.2s; }
+.batch-card:hover { border-color: var(--coral); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(255,87,51,0.1); }
+.batch-time { font-family: 'Bebas Neue', sans-serif; font-size: 34px; color: var(--coral); margin-bottom: 6px; }
+.batch-name { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+.batch-fee { font-size: 13px; color: var(--muted); }
+.batch-fee strong { color: var(--green); }
+#enroll { padding: 110px 48px; }
+.enroll-inner { max-width: 560px; margin: 0 auto; }
+.enroll-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 48px; margin-top: 40px; }
+.enroll-success { text-align: center; padding: 32px 0; }
+.enroll-success .big-icon { font-size: 56px; margin-bottom: 14px; }
+footer { background: var(--dark); border-top: 1px solid var(--border); text-align: center; padding: 32px; color: var(--muted); font-size: 13px; }
+
+/* LOGIN */
+#loginPage { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.login-box { width: 100%; max-width: 400px; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 48px 40px; }
+.login-logo { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--coral); text-align: center; margin-bottom: 4px; }
+.login-sub { text-align: center; color: var(--muted); font-size: 13px; margin-bottom: 32px; }
+.login-tabs { display: flex; margin-bottom: 24px; background: #0f0f0f; border-radius: 8px; padding: 4px; }
+.login-tab { flex: 1; text-align: center; padding: 9px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--muted); transition: all 0.2s; }
+.login-tab.active { background: var(--coral); color: #fff; }
+.login-error { color: #e74c3c; font-size: 13px; margin-top: 8px; text-align: center; }
+
+/* DASHBOARD */
+#dashboard { display: none; }
+.dash-wrap { display: block; min-height: 100vh; }
+
+/* Sidebar - fixed on the left */
+.sidebar {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: 240px;
+  background: var(--dark);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 50;
+}
+.sidebar-logo { padding: 24px 20px; border-bottom: 1px solid var(--border); }
+.sidebar-logo-text { font-family: 'Bebas Neue', sans-serif; font-size: 16px; color: var(--coral); line-height: 1.3; }
+.sidebar-role { font-size: 10px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
+.sidebar-nav { flex: 1; padding: 10px 0; }
+.sidebar-item { display: flex; align-items: center; gap: 10px; padding: 12px 20px; cursor: pointer; color: var(--muted); font-size: 13px; font-weight: 500; transition: all 0.15s; border-left: 3px solid transparent; user-select: none; }
+.sidebar-item:hover { color: var(--white); background: rgba(255,255,255,0.03); }
+.sidebar-item.active { color: var(--coral); border-left-color: var(--coral); background: var(--coral-dim); }
+.sidebar-icon { font-size: 15px; width: 18px; text-align: center; flex-shrink: 0; }
+.sidebar-bottom { padding: 16px 20px; border-top: 1px solid var(--border); }
+.sidebar-uname { font-size: 14px; font-weight: 600; color: var(--white); }
+.sidebar-urole { font-size: 11px; color: var(--muted); margin-bottom: 12px; margin-top: 2px; }
+
+/* Main - offset by exact sidebar width */
+.dash-main {
+  margin-left: 240px;
+  padding: 40px;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+.dash-section { display: none; }
+.dash-section.active { display: block; }
+.page-header { margin-bottom: 28px; border-bottom: 1px solid var(--border); padding-bottom: 20px; }
+.page-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(24px, 3vw, 34px); color: var(--white); line-height: 1; margin-bottom: 4px; }
+.page-sub { font-size: 13px; color: var(--muted); }
+
+/* Stats */
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 14px; margin-bottom: 28px; }
+.stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+.stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 38px; color: var(--coral); line-height: 1; }
+.stat-lbl { font-size: 11px; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.8px; }
+
+/* Table */
+.table-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 580px; }
+th { background: #111; padding: 11px 16px; font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); text-align: left; font-weight: 600; white-space: nowrap; }
+td { padding: 12px 16px; font-size: 13px; border-top: 1px solid var(--border); vertical-align: middle; }
+tr:hover td { background: rgba(255,255,255,0.015); }
+.empty-row td { text-align: center; color: var(--muted); padding: 48px; font-size: 14px; }
+
+/* Attendance */
+.att-grid { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.att-dot { width: 34px; height: 34px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; cursor: pointer; border: 1px solid var(--border); transition: all 0.12s; }
+.att-dot.present { background: rgba(61,186,120,0.15); border-color: var(--green); color: var(--green); }
+.att-dot.absent { background: rgba(192,57,43,0.12); border-color: #c0392b; color: #e74c3c; }
+.att-dot.unmarked { background: var(--dark); color: #444; }
+.att-dot:hover { border-color: var(--coral); }
+
+/* Planner */
+.planner-week { display: grid; grid-template-columns: repeat(7,1fr); gap: 10px; }
+.planner-day { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; min-height: 150px; }
+.planner-day-name { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: var(--coral); font-weight: 700; margin-bottom: 10px; }
+.planner-day textarea { width: 100%; background: transparent; border: none; color: var(--muted); font-size: 12px; line-height: 1.6; resize: none; min-height: 110px; padding: 0; }
+.planner-day textarea:focus { outline: none; color: var(--white); }
+
+/* Modal */
+.modal-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.75); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.modal-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 36px; max-width: 500px; width: 100%; max-height: 90vh; overflow-y: auto; }
+.modal-title { font-size: 20px; font-weight: 700; margin-bottom: 20px; }
+
+@media (max-width: 900px) {
+  nav { padding: 0 20px; }
+  #hero, #about, #batches, #enroll { padding-left: 20px; padding-right: 20px; }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .enroll-card { padding: 24px 20px; }
+  .sidebar { width: 52px; }
+  .sidebar-logo-text, .sidebar-role, .sidebar-item span:not(.sidebar-icon), .sidebar-uname, .sidebar-urole, .sidebar-bottom .btn { display: none; }
+  .sidebar-item { justify-content: center; padding: 14px 0; }
+  .sidebar-logo { padding: 14px; display: flex; justify-content: center; }
+  .dash-main { margin-left: 52px; padding: 20px; }
+  .planner-week { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- PUBLIC SITE -->
+<div id="publicSite">
+  <nav>
+    <div class="nav-logo">GET FIT WITH NEHA</div>
+    <div class="nav-links">
+      <a onclick="goto('about')">About</a>
+      <a onclick="goto('batches')">Batches</a>
+      <a onclick="goto('testimonials')">Testimonials</a>
+      <a onclick="goto('enroll')">Enroll</a>
+      <a onclick="goto('assessment')" style="color:var(--coral);font-weight:600">Assessment</a>
+      <a onclick="showLogin()" class="btn btn-primary btn-sm">Login</a>
+    </div>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Transform your life</div>
+      <h1 class="hero-title">GET<br>FIT<br><span>WITH NEHA</span></h1>
+      <p class="hero-subtitle">Expert-led fitness classes designed to push your limits, build strength, and transform your body — at any level.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="goto('enroll')">Enroll Now</button>
+        <button class="btn btn-outline" onclick="goto('about')">About Neha</button>
+      </div>
+    </div>
+    <div class="hero-bg">FIT</div>
+  </section>
+
+  <section id="about">
+    <div class="sec-label">Meet your coach</div>
+    <h2 class="sec-title">About Neha</h2>
+    <div class="about-grid">
+      <div>
+        <div class="about-photo" onclick="document.getElementById('photoInput').click()" title="Click to upload your photo">
+          <img id="aboutPhotoImg" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80" alt="Neha - Fitness Trainer" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:20px;"/>
+        </div>
+        <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="handlePhotoUpload(event)"/>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px">
+          <span style="background:var(--coral-dim);color:var(--coral);border:1px solid rgba(255,87,51,0.25);border-radius:99px;padding:5px 13px;font-size:11px;font-weight:600">HIIT</span>
+          <span style="background:var(--coral-dim);color:var(--coral);border:1px solid rgba(255,87,51,0.25);border-radius:99px;padding:5px 13px;font-size:11px;font-weight:600">Strength Training</span>
+          <span style="background:var(--coral-dim);color:var(--coral);border:1px solid rgba(255,87,51,0.25);border-radius:99px;padding:5px 13px;font-size:11px;font-weight:600">Functional Fitness</span>
+          <span style="background:var(--coral-dim);color:var(--coral);border:1px solid rgba(255,87,51,0.25);border-radius:99px;padding:5px 13px;font-size:11px;font-weight:600">Mobility</span>
+          <span style="background:var(--coral-dim);color:var(--coral);border:1px solid rgba(255,87,51,0.25);border-radius:99px;padding:5px 13px;font-size:11px;font-weight:600">Weight Loss</span>
+          <span style="background:var(--coral-dim);color:var(--coral);border:1px solid rgba(255,87,51,0.25);border-radius:99px;padding:5px 13px;font-size:11px;font-weight:600">Core & Posture</span>
+        </div>
+      </div>
+      <div class="about-text">
+        <p style="font-size:19px;color:var(--white);font-weight:500;line-height:1.55;margin-bottom:20px">Hi, I'm Neha — a certified fitness trainer on a mission to make fitness <em style="color:var(--coral)">accessible, empowering, and fun</em> for everyone.</p>
+        <p>With over 8 years of experience training people across all fitness levels, I've learned that the best workout is the one you actually enjoy. My classes are high-energy, results-driven, and built around <em>you</em> — your pace, your goals, your journey.</p>
+        <p>Whether you're stepping into a fitness class for the very first time or you're a seasoned athlete looking for a challenge, I'll meet you exactly where you are and push you further than you thought possible.</p>
+        <p>I believe consistency beats perfection every time. My job isn't just to train your body — it's to build the mindset, habits, and confidence that carry you well beyond the gym floor.</p>
+        <div style="margin-top:28px">
+          <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:14px">Certifications</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;align-items:center;gap:10px"><span style="color:var(--coral)">🏅</span><span style="font-size:14px">ACE Certified Personal Trainer</span></div>
+            <div style="display:flex;align-items:center;gap:10px"><span style="color:var(--coral)">🏅</span><span style="font-size:14px">NASM Certified Nutrition Coach</span></div>
+            <div style="display:flex;align-items:center;gap:10px"><span style="color:var(--coral)">🏅</span><span style="font-size:14px">CrossFit Level 2 Trainer</span></div>
+          </div>
+        </div>
+        <div class="about-stats">
+          <div class="about-stat"><div class="about-stat-num">8+</div><div class="about-stat-lbl">Years experience</div></div>
+          <div class="about-stat"><div class="about-stat-num">200+</div><div class="about-stat-lbl">Students trained</div></div>
+          <div class="about-stat"><div class="about-stat-num">3</div><div class="about-stat-lbl">Certifications</div></div>
+          <div class="about-stat"><div class="about-stat-num">5★</div><div class="about-stat-lbl">Avg. rating</div></div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:80px">
+      <div class="sec-label">What students say</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:24px">
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px"><div style="font-size:28px;color:var(--coral);margin-bottom:10px">"</div><p style="color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:16px">Neha's classes completely changed my relationship with fitness. I lost 8kg in 3 months and actually enjoyed every session!</p><div style="font-weight:600;font-size:13px">— Priya S.</div><div style="font-size:11px;color:var(--muted)">Morning Batch</div></div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px"><div style="font-size:28px;color:var(--coral);margin-bottom:10px">"</div><p style="color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:16px">The early morning batch is the best decision I've made. Her energy is infectious and her technique guidance is spot on.</p><div style="font-weight:600;font-size:13px">— Rahul M.</div><div style="font-size:11px;color:var(--muted)">Early Bird Batch</div></div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px"><div style="font-size:28px;color:var(--coral);margin-bottom:10px">"</div><p style="color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:16px">I was a complete beginner and Neha made me feel so welcome. Six months later, I'm stronger than ever in my life.</p><div style="font-weight:600;font-size:13px">— Ananya K.</div><div style="font-size:11px;color:var(--muted)">Evening Batch</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="batches">
+    <div class="batches-inner">
+      <div class="sec-label">Class schedule</div>
+      <h2 class="sec-title">Batch Timings & Fees</h2>
+      <div class="batches-grid">
+        <div class="batch-card">
+          <div class="batch-time">11:30 AM</div>
+          <div class="batch-name">Morning Batch</div>
+          <div class="batch-fee">Mon / Wed / Fri / Sat</div>
+          <div class="batch-fee" style="margin-top:6px">12:30 PM finish &nbsp;|&nbsp; <strong style="color:var(--green)">₹—/mo</strong></div>
+          <div style="margin-top:14px;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px">📍 Ajmera Green Acres</div>
+        </div>
+        <div class="batch-card">
+          <div class="batch-time">3:00 PM</div>
+          <div class="batch-name">Afternoon Batch</div>
+          <div class="batch-fee">Tue / Thu</div>
+          <div class="batch-fee" style="margin-top:6px">4:00 PM finish &nbsp;|&nbsp; <strong style="color:var(--green)">₹—/mo</strong></div>
+          <div style="margin-top:14px;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px">📍 Ajmera Green Acres</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="enroll">
+    <div class="enroll-inner">
+      <div class="sec-label">Join us</div>
+      <h2 class="sec-title">Enroll Now</h2>
+      <div class="enroll-card">
+        <div id="enrollForm">
+          <div class="form-group"><label>Full Name</label><input type="text" id="enName" placeholder="Your full name"/></div>
+          <div class="form-group"><label>Email</label><input type="email" id="enEmail" placeholder="your@email.com"/></div>
+          <div class="form-group"><label>Phone</label><input type="tel" id="enPhone" placeholder="+91 98765 43210"/></div>
+          <div class="form-group"><label>Age</label><input type="number" id="enAge" placeholder="25" min="10" max="80"/></div>
+          <div class="form-group"><label>Preferred Batch</label><select id="enBatch"><option value="">Select a batch</option><option value="Morning – M/W/F/Sa 11:30 AM">Morning – Mon/Wed/Fri/Sat 11:30 AM</option><option value="Afternoon – T/T 3:00 PM">Afternoon – Tue/Thu 3:00 PM</option></select></div>
+          <div class="form-group"><label>Fitness Goal</label><textarea id="enGoal" rows="3" placeholder="e.g. Lose weight, build muscle, improve stamina..."></textarea></div>
+          <button class="btn btn-primary" style="width:100%;padding:14px;font-size:15px" onclick="submitEnroll()">Submit Enrollment Request</button>
+        </div>
+        <div id="enrollSuccess" class="enroll-success hidden">
+          <div class="big-icon">🎉</div>
+          <h3 style="font-size:22px;margin-bottom:8px">Request Submitted!</h3>
+          <p style="color:var(--muted)">Neha will review your enrollment and get back to you shortly.</p>
+          <button class="btn btn-outline" style="margin-top:24px" onclick="resetEnroll()">Submit Another</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS SUBMISSION -->
+  <section id="testimonials" style="padding:110px 48px;background:var(--dark)">
+    <div style="max-width:1000px;margin:0 auto">
+      <div class="sec-label">Kind words</div>
+      <h2 class="sec-title">What Students Say</h2>
+
+      <!-- Approved testimonials display -->
+      <div id="testimonialsDisplay" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-bottom:60px">
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px"><div style="font-size:28px;color:var(--coral);margin-bottom:10px">"</div><p style="color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:16px">Neha's classes completely changed my relationship with fitness. I lost 8kg in 3 months and actually enjoyed every session!</p><div style="font-weight:600;font-size:13px">— Priya S.</div><div style="font-size:11px;color:var(--muted)">Morning Batch</div></div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px"><div style="font-size:28px;color:var(--coral);margin-bottom:10px">"</div><p style="color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:16px">The morning batch is the best decision I've made. Her energy is infectious and technique guidance is spot on.</p><div style="font-weight:600;font-size:13px">— Rahul M.</div><div style="font-size:11px;color:var(--muted)">Morning Batch</div></div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px"><div style="font-size:28px;color:var(--coral);margin-bottom:10px">"</div><p style="color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:16px">I was a complete beginner and Neha made me feel so welcome. Six months later, I'm stronger than ever in my life.</p><div style="font-weight:600;font-size:13px">— Ananya K.</div><div style="font-size:11px;color:var(--muted)">Afternoon Batch</div></div>
+      </div>
+
+      <!-- Submit form -->
+      <div style="max-width:560px;margin:0 auto">
+        <div style="font-size:14px;color:var(--muted);text-align:center;margin-bottom:28px">Enjoyed the classes? Share your experience — it helps others find their fitness journey! ❤️</div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:20px;padding:40px" id="testFormWrap">
+          <div id="testForm">
+            <div class="form-group"><label>Your Name</label><input type="text" id="tName" placeholder="e.g. Priya S."/></div>
+            <div class="form-group"><label>Your Batch</label><select id="tBatch"><option value="">Select your batch</option><option value="Morning – M/W/F/Sa 11:30 AM">Morning – M/W/F/Sa 11:30 AM</option><option value="Afternoon – T/T 3:00 PM">Afternoon – T/T 3:00 PM</option></select></div>
+            <div class="form-group"><label>Your Testimonial</label><textarea id="tMessage" rows="4" placeholder="Tell us about your experience with Neha's classes..."></textarea></div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+              <label style="margin:0;text-transform:none;letter-spacing:0;font-size:13px;color:var(--muted)">Rating:</label>
+              <div id="starRating" style="display:flex;gap:4px">
+                <span class="star" data-v="1" onclick="setRating(1)" style="font-size:24px;cursor:pointer;transition:opacity 0.15s">☆</span>
+                <span class="star" data-v="2" onclick="setRating(2)" style="font-size:24px;cursor:pointer;transition:opacity 0.15s">☆</span>
+                <span class="star" data-v="3" onclick="setRating(3)" style="font-size:24px;cursor:pointer;transition:opacity 0.15s">☆</span>
+                <span class="star" data-v="4" onclick="setRating(4)" style="font-size:24px;cursor:pointer;transition:opacity 0.15s">☆</span>
+                <span class="star" data-v="5" onclick="setRating(5)" style="font-size:24px;cursor:pointer;transition:opacity 0.15s">☆</span>
+              </div>
+            </div>
+            <button class="btn btn-primary" style="width:100%;padding:14px;font-size:15px" onclick="submitTestimonial()">Submit Testimonial</button>
+          </div>
+          <div id="testSuccess" class="hidden" style="text-align:center;padding:32px 0">
+            <div style="font-size:56px;margin-bottom:14px">🙏</div>
+            <h3 style="font-size:20px;margin-bottom:8px">Thank you!</h3>
+            <p style="color:var(--muted)">Your testimonial has been submitted and will appear once approved by Neha.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ASSESSMENT FORM -->
+  <section id="assessment" style="padding:110px 48px;background:var(--black)">
+    <div style="max-width:680px;margin:0 auto">
+      <div class="sec-label">Before you begin</div>
+      <h2 class="sec-title">Assessment Form</h2>
+      <p style="color:var(--muted);font-size:15px;line-height:1.8;margin-bottom:40px">Welcome! This form helps me understand your fitness background, health status, and goals so I can tailor the best workout plan for you. Please provide accurate information to ensure a safe and effective training experience. Your details will be kept confidential and used only for fitness coaching purposes.</p>
+
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:20px;padding:48px" id="assessFormWrap">
+        <div id="assessForm">
+
+          <!-- Personal Info -->
+          <div style="margin-bottom:32px">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--coral);margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid var(--border)">Personal & Contact Information</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+              <div class="form-group" style="margin:0"><label>Name *</label><input type="text" id="aName" placeholder="Your full name"/></div>
+              <div class="form-group" style="margin:0"><label>Age *</label><input type="number" id="aAge" placeholder="e.g. 28" min="10" max="80"/></div>
+            </div>
+            <div class="form-group" style="margin-top:16px"><label>Gender *</label>
+              <div style="display:flex;gap:16px;margin-top:8px">
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;letter-spacing:0;font-size:14px;color:var(--white)"><input type="radio" name="aGender" value="Female" style="width:auto;accent-color:var(--coral)"/> Female</label>
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;letter-spacing:0;font-size:14px;color:var(--white)"><input type="radio" name="aGender" value="Male" style="width:auto;accent-color:var(--coral)"/> Male</label>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px">
+              <div class="form-group" style="margin:0"><label>Email *</label><input type="email" id="aEmail" placeholder="your@email.com"/></div>
+              <div class="form-group" style="margin:0"><label>Phone Number *</label><input type="tel" id="aPhone" placeholder="+91 98765 43210"/></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">
+              <div class="form-group" style="margin:0"><label>WhatsApp Number *</label><input type="tel" id="aWhatsapp" placeholder="+91 98765 43210"/></div>
+              <div class="form-group" style="margin:0"><label>Address *</label><input type="text" id="aAddress" placeholder="Your city / area"/></div>
+            </div>
+          </div>
+
+          <!-- Health Info -->
+          <div style="margin-bottom:32px">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--coral);margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid var(--border)">Health & Medical Information</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+              <div class="form-group" style="margin:0"><label>Current Weight (kg) *</label><input type="number" id="aWeight" placeholder="e.g. 65"/></div>
+              <div class="form-group" style="margin:0"><label>Height</label><input type="text" id="aHeight" placeholder="e.g. 5'6&quot; or 168 cm"/></div>
+            </div>
+            <div class="form-group" style="margin-top:16px"><label>Medical Conditions or Injuries *</label><textarea id="aMedical" rows="3" placeholder="e.g. heart issues, joint pain, asthma — or write 'None'"></textarea></div>
+          </div>
+
+          <!-- Fitness Background -->
+          <div style="margin-bottom:32px">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--coral);margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid var(--border)">Fitness Background & Goals</div>
+            <div class="form-group"><label>Current Fitness Level *</label>
+              <div style="display:flex;gap:16px;margin-top:8px;flex-wrap:wrap">
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;letter-spacing:0;font-size:14px;color:var(--white)"><input type="radio" name="aFitness" value="Beginner" style="width:auto;accent-color:var(--coral)"/> Beginner</label>
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;letter-spacing:0;font-size:14px;color:var(--white)"><input type="radio" name="aFitness" value="Intermediate" style="width:auto;accent-color:var(--coral)"/> Intermediate</label>
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;letter-spacing:0;font-size:14px;color:var(--white)"><input type="radio" name="aFitness" value="Advanced" style="width:auto;accent-color:var(--coral)"/> Advanced</label>
+              </div>
+            </div>
+            <div class="form-group"><label>Main Fitness Goals *</label><textarea id="aGoals" rows="3" placeholder="e.g. Lose weight, build muscle, improve stamina, increase flexibility..."></textarea></div>
+            <div class="form-group"><label>Typical Daily Activity Level *</label>
+              <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;letter-spacing:0;font-size:14px;color:var(--white)"><input type="radio" name="aActivity" value="Sedentary" style="width:auto;accent-color:var(--coral)"/> Sedentary <span style="color:var(--muted);font-size:12px">(little or no exercise)</span></label>
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;letter-spacing:0;font-size:14px;color:var(--white)"><input type="radio" name="aActivity" value="Lightly active" style="width:auto;accent-color:var(--coral)"/> Lightly active <span style="color:var(--muted);font-size:12px">(light exercise 1–3 days/week)</span></label>
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;letter-spacing:0;font-size:14px;color:var(--white)"><input type="radio" name="aActivity" value="Moderately active" style="width:auto;accent-color:var(--coral)"/> Moderately active <span style="color:var(--muted);font-size:12px">(moderate exercise 3–5 days/week)</span></label>
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;letter-spacing:0;font-size:14px;color:var(--white)"><input type="radio" name="aActivity" value="Very active" style="width:auto;accent-color:var(--coral)"/> Very active <span style="color:var(--muted);font-size:12px">(hard exercise 6–7 days/week)</span></label>
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:0"><label>Current Fitness Activities *</label><textarea id="aActivities" rows="3" placeholder="e.g. Running 3x a week, swimming on weekends — or write 'None'"></textarea></div>
+          </div>
+
+          <button class="btn btn-primary" style="width:100%;padding:15px;font-size:15px" onclick="submitAssessment()">Submit Assessment</button>
+        </div>
+
+        <div id="assessSuccess" class="hidden" style="text-align:center;padding:48px 0">
+          <div style="font-size:64px;margin-bottom:16px">💪</div>
+          <h3 style="font-size:24px;margin-bottom:10px">Assessment Submitted!</h3>
+          <p style="color:var(--muted);line-height:1.8">Thank you! Neha will review your assessment and reach out with a personalised workout plan. See you in class!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--coral);margin-bottom:6px">GET FIT WITH NEHA</p>
+    <p>© 2026 Get Fit with Neha. All rights reserved.</p>
+  </footer>
+</div>
+
+<!-- LOGIN -->
+<div id="loginPage" class="hidden">
+  <div class="login-box">
+    <div class="login-logo">GET FIT WITH NEHA</div>
+    <div class="login-sub">Sign in to your account</div>
+    <div class="login-tabs">
+      <div class="login-tab active" id="tabAdmin" onclick="switchTab('admin')">Admin</div>
+      <div class="login-tab" id="tabStudent" onclick="switchTab('student')">Student</div>
+    </div>
+    <div class="form-group"><label>Username / Email</label><input type="text" id="loginUser" placeholder="Enter username"/></div>
+    <div class="form-group"><label>Password</label><input type="password" id="loginPass" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+    <div id="loginError" class="login-error hidden"></div>
+    <button class="btn btn-primary" style="width:100%;padding:13px;margin-top:8px" onclick="doLogin()">Sign In</button>
+    <button class="btn btn-outline" style="width:100%;padding:10px;margin-top:10px" onclick="backToSite()">← Back to Site</button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+  <div class="dash-wrap">
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-text">GET FIT WITH NEHA</div>
+        <div class="sidebar-role" id="roleLabel">ADMIN PANEL</div>
+      </div>
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-uname" id="loggedInName">—</div>
+        <div class="sidebar-urole" id="loggedInRole">Admin</div>
+        <button class="btn btn-outline btn-sm" style="width:100%" onclick="logout()">Log Out</button>
+      </div>
+    </aside>
+
+    <main class="dash-main">
+      <!-- Admin: Overview -->
+      <div class="dash-section" id="sec-overview">
+        <div class="page-header"><div class="page-title">Overview</div><div class="page-sub">Welcome back, Neha! Here's what's happening today.</div></div>
+        <div class="stat-row">
+          <div class="stat-card"><div class="stat-num" id="ovPending">0</div><div class="stat-lbl">Pending Requests</div></div>
+          <div class="stat-card"><div class="stat-num" id="ovStudents">0</div><div class="stat-lbl">Active Students</div></div>
+          <div class="stat-card"><div class="stat-num" id="ovToday">0</div><div class="stat-lbl">Present Today</div></div>
+        </div>
+      </div>
+
+      <!-- Admin: Requests -->
+      <div class="dash-section" id="sec-requests">
+        <div class="page-header"><div class="page-title">Enrollment Requests</div><div class="page-sub">Review and approve new student applications.</div></div>
+        <div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Age</th><th>Batch</th><th>Goal</th><th>Status</th><th>Actions</th></tr></thead><tbody id="requestsBody"></tbody></table></div>
+      </div>
+
+      <!-- Admin: Students -->
+      <div class="dash-section" id="sec-students">
+        <div class="page-header"><div class="page-title">Student List</div><div class="page-sub">All confirmed students with batch and fee details.</div></div>
+        <div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Batch</th><th>Fee</th><th>Fees Paid</th><th>Attendance</th><th>Status</th><th>Action</th></tr></thead><tbody id="studentsBody"></tbody></table></div>
+      </div>
+
+      <!-- Admin: Attendance -->
+      <div class="dash-section" id="sec-attendance">
+        <div class="page-header"><div class="page-title">Attendance Tracker</div><div class="page-sub">Click a date to toggle: unmarked → present → absent.</div></div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:24px">
+          <label style="margin:0;text-transform:none;letter-spacing:0;font-size:13px">Month:</label>
+          <input type="month" id="attMonth" style="width:180px" onchange="renderAttendance()"/>
+        </div>
+        <div id="attendanceList"></div>
+      </div>
+
+      <!-- Admin: Assessments -->
+      <div class="dash-section" id="sec-assessments">
+        <div class="page-header"><div class="page-title">Assessments</div><div class="page-sub">View all submitted student assessment forms.</div></div>
+        <div id="assessmentsList"></div>
+      </div>
+
+      <!-- Admin: Testimonials -->
+      <div class="dash-section" id="sec-testimonials">
+        <div class="page-header"><div class="page-title">Testimonials</div><div class="page-sub">Approve or reject student testimonials before they appear on the site.</div></div>
+        <div class="table-wrap"><table><thead><tr><th>Name</th><th>Batch</th><th>Rating</th><th>Message</th><th>Status</th><th>Actions</th></tr></thead><tbody id="testimonialsBody"></tbody></table></div>
+      </div>
+
+      <!-- Admin: Planner -->
+      <div class="dash-section" id="sec-planner">
+        <div class="page-header"><div class="page-title">Exercise Planner</div><div class="page-sub">Plan weekly workouts per batch.</div></div>
+        <div style="display:flex;align-items:flex-end;gap:12px;margin-bottom:28px;flex-wrap:wrap">
+          <div class="form-group" style="margin:0;min-width:200px"><label>Batch</label><select id="plannerBatch" onchange="loadPlanner()"><option value="Morning – M/W/F/Sa 11:30 AM">Morning – M/W/F/Sa 11:30 AM</option><option value="Afternoon – T/T 3:00 PM">Afternoon – T/T 3:00 PM</option></select></div>
+          <div class="form-group" style="margin:0"><label>Week of</label><input type="date" id="plannerWeek" style="width:170px" onchange="loadPlanner()"/></div>
+          <button class="btn btn-primary btn-sm" onclick="savePlanner()">💾 Save Plan</button>
+        </div>
+        <div class="planner-week" id="plannerGrid"></div>
+      </div>
+
+      <!-- Student: Home -->
+      <div class="dash-section" id="sec-student-home">
+        <div class="page-header"><div class="page-title">My Dashboard</div><div class="page-sub" id="stuWelcome">Welcome!</div></div>
+        <div class="stat-row">
+          <div class="stat-card"><div class="stat-num" id="stuAttPct" style="color:var(--green)">—</div><div class="stat-lbl">My Attendance</div></div>
+          <div class="stat-card"><div class="stat-num" id="stuBatch" style="font-size:20px;padding-top:6px">—</div><div class="stat-lbl">My Batch</div></div>
+          <div class="stat-card"><div class="stat-num" id="stuFee">—</div><div class="stat-lbl">Monthly Fee</div></div>
+        </div>
+      </div>
+
+      <!-- Student: Attendance -->
+      <div class="dash-section" id="sec-student-attendance">
+        <div class="page-header"><div class="page-title">My Attendance</div><div class="page-sub">Your attendance record for the selected month.</div></div>
+        <div style="margin-bottom:24px"><input type="month" id="stuAttMonth" style="width:180px" onchange="renderStudentAttendance()"/></div>
+        <div id="stuAttendanceView"></div>
+      </div>
+
+      <!-- Student: Plan -->
+      <div class="dash-section" id="sec-student-plan">
+        <div class="page-header"><div class="page-title">This Week's Plan</div><div class="page-sub">Your workout plan from Neha.</div></div>
+        <div style="margin-bottom:28px"><div class="form-group" style="margin:0"><label>Week of</label><input type="date" id="stuPlanWeek" style="width:170px" onchange="loadStudentPlan()"/></div></div>
+        <div class="planner-week" id="stuPlannerGrid"></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay hidden" id="credModal">
+  <div class="modal-box">
+    <div class="modal-title">✅ Student Approved!</div>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:20px">Share these login credentials with the student:</p>
+    <div class="form-group"><label>Login Email</label><input type="text" id="credEmail" readonly/></div>
+    <div class="form-group"><label>Password</label><div style="display:flex;gap:8px"><input type="text" id="credPass" readonly/><button class="btn btn-outline btn-sm" onclick="copyCredentials()" style="white-space:nowrap">📋 Copy</button></div></div>
+    <div class="form-group" style="margin-top:8px"><label>Shareable Message</label><textarea id="credMessage" readonly rows="6" style="font-size:13px;line-height:1.6;color:var(--muted);resize:none"></textarea></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:4px">
+      <button class="btn btn-outline btn-sm" onclick="copyMessage()">📋 Copy</button>
+      <button class="btn btn-outline btn-sm" onclick="shareWhatsApp()" style="color:#25d366;border-color:#25d366">💬 WhatsApp</button>
+      <button class="btn btn-outline btn-sm" onclick="shareEmail()">✉️ Email</button>
+    </div>
+    <button class="btn btn-primary" style="width:100%;margin-top:16px" onclick="closeModal()">Done</button>
+  </div>
+</div>
+
+<script>
+const ADMIN={user:'neha',pass:'admin123',name:'Neha'};
+const BATCH_FEES={'Morning – M/W/F/Sa 11:30 AM':'—','Afternoon – T/T 3:00 PM':'—'};
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+let currentRole=null,currentStudent=null,loginTab='admin';
+
+function D(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function S(k,v){localStorage.setItem(k,JSON.stringify(v));}
+const getReqs=()=>D('gfn_requests',[]),setReqs=v=>S('gfn_requests',v);
+const getStus=()=>D('gfn_students',[]),setStus=v=>S('gfn_students',v);
+const getAtt=()=>D('gfn_attendance',{}),setAtt=v=>S('gfn_attendance',v);
+const getPlans=()=>D('gfn_plans',{}),setPlans=v=>S('gfn_plans',v);
+
+function handlePhotoUpload(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{document.getElementById('aboutPhotoImg').src=ev.target.result;localStorage.setItem('gfn_photo',ev.target.result);};r.readAsDataURL(f);}
+window.addEventListener('load',()=>{const p=localStorage.getItem('gfn_photo');if(p)document.getElementById('aboutPhotoImg').src=p;});
+
+function goto(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+function showLogin(){document.getElementById('publicSite').classList.add('hidden');document.getElementById('loginPage').classList.remove('hidden');}
+function backToSite(){document.getElementById('loginPage').classList.add('hidden');document.getElementById('publicSite').classList.remove('hidden');}
+function switchTab(t){loginTab=t;document.getElementById('tabAdmin').classList.toggle('active',t==='admin');document.getElementById('tabStudent').classList.toggle('active',t==='student');}
+
+function submitEnroll(){
+  try{
+    const n=document.getElementById('enName').value.trim(),em=document.getElementById('enEmail').value.trim(),ph=document.getElementById('enPhone').value.trim(),ag=document.getElementById('enAge').value.trim(),bt=document.getElementById('enBatch').value,gl=document.getElementById('enGoal').value.trim();
+    document.querySelectorAll('.fe').forEach(e=>e.remove());
+    let err=false;
+    function me(id,msg){const el=document.getElementById(id);el.style.borderColor='var(--coral)';const d=document.createElement('div');d.className='fe';d.style.cssText='color:#e74c3c;font-size:12px;margin-top:4px';d.textContent=msg;el.parentNode.appendChild(d);err=true;}
+    if(!n)me('enName','Please enter your full name');
+    if(!em)me('enEmail','Please enter your email');
+    if(!ph)me('enPhone','Please enter your phone');
+    if(!bt)me('enBatch','Please select a batch');
+    if(err)return;
+    const r=getReqs();r.push({id:Date.now(),name:n,email:em,phone:ph,age:ag,batch:bt,goal:gl,status:'pending',date:new Date().toLocaleDateString()});setReqs(r);
+    document.getElementById('enrollForm').classList.add('hidden');
+    document.getElementById('enrollSuccess').classList.remove('hidden');
+  }catch(e){alert('Error: '+e.message);}
+}
+function resetEnroll(){['enName','enEmail','enPhone','enAge','enGoal'].forEach(id=>document.getElementById(id).value='');document.getElementById('enBatch').value='';document.querySelectorAll('.fe').forEach(e=>e.remove());document.getElementById('enrollForm').classList.remove('hidden');document.getElementById('enrollSuccess').classList.add('hidden');}
+
+function doLogin(){
+  const u=document.getElementById('loginUser').value.trim(),p=document.getElementById('loginPass').value,err=document.getElementById('loginError');
+  err.classList.add('hidden');
+  if(loginTab==='admin'){if(u===ADMIN.user&&p===ADMIN.pass){currentRole='admin';enterDash();}else{err.textContent='Invalid admin credentials.';err.classList.remove('hidden');}}
+  else{const s=getStus().find(x=>x.email===u&&x.loginPass===p);if(s&&s.active===false){err.textContent='Your account has been deactivated. Please contact Neha.';err.classList.remove('hidden');}else if(s){currentRole='student';currentStudent=s;enterDash();}else{err.textContent='Invalid student credentials.';err.classList.remove('hidden');}}
+}
+function logout(){currentRole=null;currentStudent=null;document.getElementById('dashboard').style.display='none';document.getElementById('publicSite').classList.remove('hidden');document.getElementById('loginUser').value='';document.getElementById('loginPass').value='';}
+
+function enterDash(){
+  document.getElementById('loginPage').classList.add('hidden');
+  document.getElementById('publicSite').classList.add('hidden');
+  document.getElementById('dashboard').style.display='block';
+  const nav=document.getElementById('sidebarNav');nav.innerHTML='';
+  if(currentRole==='admin'){
+    document.getElementById('roleLabel').textContent='ADMIN PANEL';
+    document.getElementById('loggedInName').textContent=ADMIN.name;
+    document.getElementById('loggedInRole').textContent='Administrator';
+    [{id:'overview',i:'📊',l:'Overview'},{id:'requests',i:'📋',l:'Enrollment Requests'},{id:'students',i:'👥',l:'Students'},{id:'attendance',i:'✅',l:'Attendance'},{id:'assessments',i:'📝',l:'Assessments'},{id:'testimonials',i:'⭐',l:'Testimonials'},{id:'planner',i:'🏋️',l:'Exercise Planner'}]
+    .forEach(it=>{const el=document.createElement('div');el.className='sidebar-item';el.id='nav-'+it.id;el.innerHTML=`<span class="sidebar-icon">${it.i}</span><span>${it.l}</span>`;el.onclick=()=>showSec(it.id);nav.appendChild(el);});
+    showSec('overview');
+  }else{
+    document.getElementById('roleLabel').textContent='STUDENT PORTAL';
+    document.getElementById('loggedInName').textContent=currentStudent.name;
+    document.getElementById('loggedInRole').textContent='Student';
+    [{id:'student-home',i:'🏠',l:'My Dashboard'},{id:'student-attendance',i:'✅',l:'My Attendance'},{id:'student-plan',i:'🏋️',l:"This Week's Plan"}]
+    .forEach(it=>{const el=document.createElement('div');el.className='sidebar-item';el.id='nav-'+it.id;el.innerHTML=`<span class="sidebar-icon">${it.i}</span><span>${it.l}</span>`;el.onclick=()=>showSec(it.id);nav.appendChild(el);});
+    showSec('student-home');
+  }
+}
+
+function showSec(id){
+  document.querySelectorAll('.dash-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.sidebar-item').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  const n=document.getElementById('nav-'+id);if(n)n.classList.add('active');
+  if(id==='overview')renderOverview();if(id==='requests')renderReqs();if(id==='students')renderStus();
+  if(id==='attendance')initAtt();if(id==='planner')initPlanner();if(id==='testimonials')renderTestimonials();
+  if(id==='assessments')renderAssessments();
+  if(id==='student-home')renderStuHome();if(id==='student-attendance')initStuAtt();if(id==='student-plan')initStuPlan();
+}
+
+function renderOverview(){const r=getReqs(),s=getStus(),a=getAtt(),t=new Date().toISOString().slice(0,10);let p=0;s.forEach(x=>{if(a[x.id+'_'+t]==='present')p++;});document.getElementById('ovPending').textContent=r.filter(x=>x.status==='pending').length;document.getElementById('ovStudents').textContent=s.length;document.getElementById('ovToday').textContent=p;}
+
+function renderReqs(){
+  const r=getReqs(),tb=document.getElementById('requestsBody');tb.innerHTML='';
+  if(!r.length){tb.innerHTML='<tr class="empty-row"><td colspan="8">No enrollment requests yet.</td></tr>';return;}
+  r.forEach((x,i)=>{
+    const tr=document.createElement('tr');
+    let actions='—';
+    if(x.status==='pending'){
+      actions='<button class="btn btn-green btn-sm" onclick="approveReq('+i+')">Approve</button> <button class="btn btn-danger btn-sm" onclick="rejectReq('+i+')" style="margin-left:6px">Reject</button>';
+    }
+    tr.innerHTML='<td>'+x.name+'</td><td style="font-size:12px">'+x.email+'</td><td>'+x.phone+'</td><td>'+(x.age||'—')+'</td><td style="font-size:12px">'+x.batch+'</td><td style="max-width:130px;white-space:normal;font-size:12px;color:var(--muted)">'+(x.goal||'—')+'</td><td><span class="tag tag-'+x.status+'">'+x.status+'</span></td><td style="white-space:nowrap">'+actions+'</td>';
+    tb.appendChild(tr);
+  });
+}
+function approveReq(i){
+  const r=getReqs(),x=r[i];x.status='approved';setReqs(r);
+  const pass='fit'+Math.floor(1000+Math.random()*9000),s=getStus();
+  s.push({id:x.id,name:x.name,email:x.email,phone:x.phone,age:x.age,batch:x.batch,goal:x.goal,fee:BATCH_FEES[x.batch]||'₹2,500',feesPaid:'Pending',loginPass:pass,joinDate:new Date().toLocaleDateString()});
+  setStus(s);
+  document.getElementById('credEmail').value=x.email;document.getElementById('credPass').value=pass;
+  const url=window.location.href.split('?')[0];
+  document.getElementById('credMessage').value=`Hi ${x.name}! 👋\n\nYour enrollment at *Get Fit with Neha* has been approved! 🎉\n\n🌐 Website: ${url}\n📧 Email: ${x.email}\n🔑 Password: ${pass}\n\nLogin → Student tab → enter your credentials.\n\nSee you in class! 💪\n— Neha`;
+  document.getElementById('credModal').classList.remove('hidden');renderReqs();
+}
+function rejectReq(i){const r=getReqs();r[i].status='rejected';setReqs(r);renderReqs();}
+function closeModal(){document.getElementById('credModal').classList.add('hidden');}
+function copyCredentials(){navigator.clipboard.writeText(`Email: ${document.getElementById('credEmail').value}\nPassword: ${document.getElementById('credPass').value}`);alert('Copied! ✅');}
+function copyMessage(){navigator.clipboard.writeText(document.getElementById('credMessage').value);alert('Copied! ✅');}
+function shareWhatsApp(){window.open('https://wa.me/?text='+encodeURIComponent(document.getElementById('credMessage').value),'_blank');}
+function shareEmail(){window.open(`mailto:${document.getElementById('credEmail').value}?subject=Your Get Fit with Neha Login&body=${encodeURIComponent(document.getElementById('credMessage').value)}`);}
+
+function renderStus(){
+  const s=getStus(),a=getAtt(),tb=document.getElementById('studentsBody');tb.innerHTML='';
+  if(!s.length){tb.innerHTML='<tr class="empty-row"><td colspan="9">No confirmed students yet.</td></tr>';return;}
+  s.forEach(x=>{
+    const keys=Object.keys(a).filter(k=>k.startsWith(x.id+'_'));
+    const pct=keys.length?Math.round(keys.filter(k=>a[k]==='present').length/keys.length*100)+'%':'—';
+    const isActive=x.active!==false;
+    const tr=document.createElement('tr');
+    tr.style.opacity=isActive?'1':'0.5';
+    tr.innerHTML='<td style="font-weight:500">'+x.name+'</td>'
+      +'<td style="font-size:12px">'+x.email+'</td>'
+      +'<td>'+x.phone+'</td>'
+      +'<td style="font-size:12px">'+x.batch+'</td>'
+      +'<td>'+x.fee+'</td>'
+      +'<td><select onchange="updateFee('+x.id+',this.value)" style="width:110px;padding:5px 8px;font-size:12px"'+(isActive?'':' disabled')+'><option '+(x.feesPaid==='Pending'?'selected':'')+'>Pending</option><option '+(x.feesPaid==='Paid'?'selected':'')+'>Paid</option><option '+(x.feesPaid==='Overdue'?'selected':'')+'>Overdue</option></select></td>'
+      +'<td style="color:'+(pct==='—'?'var(--muted)':'var(--green)')+'">'+pct+'</td>'
+      +'<td><span class="tag '+(isActive?'tag-approved':'tag-rejected')+'">'+(isActive?'Active':'Inactive')+'</span></td>'
+      +'<td><button class="btn btn-sm '+(isActive?'btn-danger':'btn-outline')+'" onclick="toggleStudent('+x.id+')">'+(isActive?'Deactivate':'Reactivate')+'</button></td>';
+    tb.appendChild(tr);
+  });
+}
+function toggleStudent(id){
+  const s=getStus(),x=s.find(a=>a.id===id);
+  if(!x)return;
+  const isActive=x.active!==false;
+  if(isActive){
+    if(!confirm('Deactivate '+x.name+'? They will no longer be able to log in.'))return;
+    x.active=false;
+  }else{
+    x.active=true;
+  }
+  setStus(s);renderStus();
+}
+function updateFee(id,val){const s=getStus(),x=s.find(a=>a.id===id);if(x){x.feesPaid=val;setStus(s);}}
+
+function initAtt(){const m=document.getElementById('attMonth');if(!m.value)m.value=new Date().toISOString().slice(0,7);renderAttendance();}
+function renderAttendance(){
+  const s=getStus(),mo=document.getElementById('attMonth').value,a=getAtt(),list=document.getElementById('attendanceList');
+  list.innerHTML='';
+  if(!s.length){list.innerHTML='<p style="color:var(--muted);padding:20px 0">No students enrolled yet.</p>';return;}
+  const [yr,m]=mo.split('-').map(Number),dim=new Date(yr,m,0).getDate();
+  s.forEach(x=>{
+    const card=document.createElement('div');card.style.cssText='background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:14px';
+    const present=Array.from({length:dim},(_,j)=>{const d=String(j+1).padStart(2,'0');return a[x.id+'_'+yr+'-'+String(m).padStart(2,'0')+'-'+d]==='present';}).filter(Boolean).length;
+    const pct=Math.round(present/dim*100);
+    card.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div><div style="font-weight:600;font-size:15px">${x.name}</div><div style="font-size:12px;color:var(--muted)">${x.batch}</div></div><div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--coral)">${pct}%</div></div>`;
+    const g=document.createElement('div');g.className='att-grid';
+    for(let d=1;d<=dim;d++){const ds=yr+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0'),key=x.id+'_'+ds,st=a[key]||'unmarked';const dot=document.createElement('div');dot.className='att-dot '+st;dot.textContent=d;dot.title=ds;dot.onclick=()=>{const c=a[key]||'unmarked';a[key]=c==='present'?'absent':c==='absent'?'unmarked':'present';setAtt(a);renderAttendance();};g.appendChild(dot);}
+    card.appendChild(g);list.appendChild(card);
+  });
+}
+
+function initPlanner(){const w=document.getElementById('plannerWeek');if(!w.value){const t=new Date(),d=t.getDay(),mn=new Date(t);mn.setDate(t.getDate()-(d===0?6:d-1));w.value=mn.toISOString().slice(0,10);}buildGrid('plannerGrid',true);loadPlanner();}
+function buildGrid(cid,editable){const g=document.getElementById(cid);g.innerHTML='';DAYS.forEach((day,i)=>{const col=document.createElement('div');col.className='planner-day';col.innerHTML=`<div class="planner-day-name">${day}</div>`;const ta=document.createElement('textarea');ta.id=cid+'-day-'+i;ta.placeholder=editable?'Add exercises...':'Rest day';ta.readOnly=!editable;col.appendChild(ta);g.appendChild(col);});}
+function loadPlanner(){const b=document.getElementById('plannerBatch').value,w=document.getElementById('plannerWeek').value,plan=(getPlans()[b+'_'+w])||Array(7).fill('');DAYS.forEach((_,i)=>{const ta=document.getElementById('plannerGrid-day-'+i);if(ta)ta.value=plan[i]||'';});}
+function savePlanner(){const b=document.getElementById('plannerBatch').value,w=document.getElementById('plannerWeek').value,plans=getPlans();plans[b+'_'+w]=DAYS.map((_,i)=>{const ta=document.getElementById('plannerGrid-day-'+i);return ta?ta.value:'';});setPlans(plans);alert('Plan saved! ✅');}
+
+function renderStuHome(){const s=currentStudent;document.getElementById('stuWelcome').textContent=`Welcome back, ${s.name}!`;document.getElementById('stuBatch').textContent=s.batch.split('–')[0].trim();document.getElementById('stuFee').textContent=s.fee;const a=getAtt(),mo=new Date().toISOString().slice(0,7);const [yr,m]=mo.split('-').map(Number),dim=new Date(yr,m,0).getDate();let pr=0,tot=0;for(let d=1;d<=dim;d++){const ds=yr+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');const v=a[s.id+'_'+ds];if(v==='present'||v==='absent'){tot++;if(v==='present')pr++;}}document.getElementById('stuAttPct').textContent=tot?Math.round(pr/tot*100)+'%':'—';}
+function initStuAtt(){const m=document.getElementById('stuAttMonth');if(!m.value)m.value=new Date().toISOString().slice(0,7);renderStudentAttendance();}
+function renderStudentAttendance(){const s=currentStudent,mo=document.getElementById('stuAttMonth').value,a=getAtt();const [yr,m]=mo.split('-').map(Number),dim=new Date(yr,m,0).getDate();const con=document.getElementById('stuAttendanceView');con.innerHTML='';const card=document.createElement('div');card.style.cssText='background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px';let pr=0;const g=document.createElement('div');g.className='att-grid';for(let d=1;d<=dim;d++){const ds=yr+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0'),st=a[s.id+'_'+ds]||'unmarked';if(st==='present')pr++;const dot=document.createElement('div');dot.className='att-dot '+st;dot.textContent=d;dot.style.cursor='default';g.appendChild(dot);}const pct=Math.round(pr/dim*100);card.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><div><strong style="font-size:16px">${s.name}</strong><div style="font-size:12px;color:var(--muted)">${s.batch}</div></div><div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--coral)">${pct}%</div></div><div style="font-size:12px;color:var(--muted);margin-bottom:12px"><span style="color:var(--green)">■</span> Present &nbsp;<span style="color:#e74c3c">■</span> Absent &nbsp;<span style="color:#444">■</span> Unmarked</div>`;card.appendChild(g);con.appendChild(card);}
+function initStuPlan(){const w=document.getElementById('stuPlanWeek');if(!w.value){const t=new Date(),d=t.getDay(),mn=new Date(t);mn.setDate(t.getDate()-(d===0?6:d-1));w.value=mn.toISOString().slice(0,10);}buildGrid('stuPlannerGrid',false);loadStudentPlan();}
+function loadStudentPlan(){const w=document.getElementById('stuPlanWeek').value,plan=(getPlans()[currentStudent.batch+'_'+w])||Array(7).fill('');DAYS.forEach((_,i)=>{const ta=document.getElementById('stuPlannerGrid-day-'+i);if(ta)ta.value=plan[i]||'';});}
+
+// ── ASSESSMENTS ──
+const getAssessments=()=>D('gfn_assessments',[]),setAssessments=v=>S('gfn_assessments',v);
+
+function submitAssessment(){
+  const name=document.getElementById('aName').value.trim();
+  const age=document.getElementById('aAge').value.trim();
+  const gender=document.querySelector('input[name="aGender"]:checked');
+  const email=document.getElementById('aEmail').value.trim();
+  const phone=document.getElementById('aPhone').value.trim();
+  const whatsapp=document.getElementById('aWhatsapp').value.trim();
+  const address=document.getElementById('aAddress').value.trim();
+  const weight=document.getElementById('aWeight').value.trim();
+  const height=document.getElementById('aHeight').value.trim();
+  const medical=document.getElementById('aMedical').value.trim();
+  const fitness=document.querySelector('input[name="aFitness"]:checked');
+  const goals=document.getElementById('aGoals').value.trim();
+  const activity=document.querySelector('input[name="aActivity"]:checked');
+  const activities=document.getElementById('aActivities').value.trim();
+
+  document.querySelectorAll('.ae').forEach(e=>e.remove());
+  let err=false;
+  function me(id,msg,isRadio){
+    const el=document.getElementById(id);
+    if(el)el.style.borderColor='var(--coral)';
+    const ref=isRadio?document.querySelector('input[name="'+id+'"]').closest('.form-group'):el.parentNode;
+    const d=document.createElement('div');d.className='ae';d.style.cssText='color:#e74c3c;font-size:12px;margin-top:4px';d.textContent=msg;
+    ref.appendChild(d);err=true;
+  }
+  if(!name)me('aName','Required');
+  if(!age)me('aAge','Required');
+  if(!gender)me('aGender','Please select your gender',true);
+  if(!email)me('aEmail','Required');
+  if(!phone)me('aPhone','Required');
+  if(!whatsapp)me('aWhatsapp','Required');
+  if(!address)me('aAddress','Required');
+  if(!weight)me('aWeight','Required');
+  if(!medical)me('aMedical','Required');
+  if(!fitness)me('aFitness','Please select your fitness level',true);
+  if(!goals)me('aGoals','Required');
+  if(!activity)me('aActivity','Please select your activity level',true);
+  if(!activities)me('aActivities','Required');
+  if(err)return;
+
+  const assessments=getAssessments();
+  assessments.push({
+    id:Date.now(), date:new Date().toLocaleDateString(),
+    name, age, gender:gender.value, email, phone, whatsapp, address,
+    weight, height, medical,
+    fitnessLevel:fitness.value, goals, activityLevel:activity.value, activities
+  });
+  setAssessments(assessments);
+  document.getElementById('assessForm').classList.add('hidden');
+  document.getElementById('assessSuccess').classList.remove('hidden');
+}
+
+function renderAssessments(){
+  const list=getAssessments(), con=document.getElementById('assessmentsList');
+  con.innerHTML='';
+  if(!list.length){con.innerHTML='<p style="color:var(--muted);padding:20px 0">No assessment submissions yet.</p>';return;}
+  list.slice().reverse().forEach(a=>{
+    const card=document.createElement('div');
+    card.style.cssText='background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:16px';
+    card.innerHTML=`
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;flex-wrap:wrap;gap:8px">
+        <div>
+          <div style="font-size:18px;font-weight:700">${a.name} <span style="font-size:13px;color:var(--muted);font-weight:400">· ${a.age}y · ${a.gender}</span></div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">Submitted ${a.date}</div>
+        </div>
+        <span style="background:var(--coral-dim);color:var(--coral);border:1px solid rgba(255,87,51,0.3);border-radius:99px;padding:4px 12px;font-size:11px;font-weight:600">${a.fitnessLevel}</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px">
+        <div style="background:#111;border-radius:8px;padding:12px"><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Contact</div><div style="font-size:13px">${a.email}</div><div style="font-size:13px;color:var(--muted)">${a.phone} · WA: ${a.whatsapp}</div></div>
+        <div style="background:#111;border-radius:8px;padding:12px"><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Body</div><div style="font-size:13px">${a.weight} kg${a.height?' · '+a.height:''}</div></div>
+        <div style="background:#111;border-radius:8px;padding:12px"><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Activity Level</div><div style="font-size:13px">${a.activityLevel}</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div style="background:#111;border-radius:8px;padding:12px"><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Fitness Goals</div><div style="font-size:13px;color:var(--white);line-height:1.6">${a.goals}</div></div>
+        <div style="background:#111;border-radius:8px;padding:12px"><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Current Activities</div><div style="font-size:13px;color:var(--white);line-height:1.6">${a.activities}</div></div>
+        <div style="background:#111;border-radius:8px;padding:12px;grid-column:1/-1"><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Medical Conditions</div><div style="font-size:13px;color:${a.medical.toLowerCase()==='none'?'var(--muted)':'#e07070'};line-height:1.6">${a.medical}</div></div>
+      </div>
+    `;
+    con.appendChild(card);
+  });
+}
+
+// ── TESTIMONIALS ──
+const getTests=()=>D('gfn_testimonials',[]),setTests=v=>S('gfn_testimonials',v);
+let currentRating=0;
+
+function setRating(v){
+  currentRating=v;
+  document.querySelectorAll('.star').forEach(s=>{
+    s.textContent=parseInt(s.dataset.v)<=v?'★':'☆';
+    s.style.color=parseInt(s.dataset.v)<=v?'#f5c842':'var(--muted)';
+  });
+}
+
+function submitTestimonial(){
+  const name=document.getElementById('tName').value.trim();
+  const batch=document.getElementById('tBatch').value;
+  const msg=document.getElementById('tMessage').value.trim();
+  document.querySelectorAll('.te').forEach(e=>e.remove());
+  let err=false;
+  function me(id,m){const el=document.getElementById(id);el.style.borderColor='var(--coral)';const d=document.createElement('div');d.className='te';d.style.cssText='color:#e74c3c;font-size:12px;margin-top:4px';d.textContent=m;el.parentNode.appendChild(d);err=true;}
+  if(!name)me('tName','Please enter your name');
+  if(!batch)me('tBatch','Please select your batch');
+  if(!msg)me('tMessage','Please write your testimonial');
+  if(err)return;
+  const tests=getTests();
+  tests.push({id:Date.now(),name,batch,message:msg,rating:currentRating||5,status:'pending',date:new Date().toLocaleDateString()});
+  setTests(tests);
+  document.getElementById('testForm').classList.add('hidden');
+  document.getElementById('testSuccess').classList.remove('hidden');
+}
+
+function renderTestimonials(){
+  const tests=getTests(),tb=document.getElementById('testimonialsBody');
+  tb.innerHTML='';
+  if(!tests.length){tb.innerHTML='<tr class="empty-row"><td colspan="6">No testimonials submitted yet.</td></tr>';return;}
+  tests.forEach((x,i)=>{
+    const stars='★'.repeat(x.rating||5)+'☆'.repeat(5-(x.rating||5));
+    const tr=document.createElement('tr');
+    let actions='—';
+    if(x.status==='pending'){
+      actions='<button class="btn btn-green btn-sm" onclick="approveTest('+i+')">Approve</button> <button class="btn btn-danger btn-sm" onclick="rejectTest('+i+')" style="margin-left:6px">Reject</button>';
+    }
+    tr.innerHTML='<td style="font-weight:600">'+x.name+'</td><td style="font-size:12px">'+x.batch+'</td><td style="color:var(--yellow);letter-spacing:1px">'+stars+'</td><td style="max-width:200px;white-space:normal;font-size:12px;color:var(--muted)">'+x.message+'</td><td><span class="tag tag-'+x.status+'">'+x.status+'</span></td><td style="white-space:nowrap">'+actions+'</td>';
+    tb.appendChild(tr);
+  });
+}
+
+function approveTest(i){
+  const tests=getTests();tests[i].status='approved';setTests(tests);
+  renderTestimonials();renderPublicTestimonials();
+}
+function rejectTest(i){
+  const tests=getTests();tests[i].status='rejected';setTests(tests);
+  renderTestimonials();renderPublicTestimonials();
+}
+
+function renderPublicTestimonials(){
+  const approved=getTests().filter(t=>t.status==='approved');
+  if(!approved.length)return;
+  const container=document.getElementById('testimonialsDisplay');
+  // Keep the 3 hardcoded ones + add approved ones
+  const hardcoded=container.querySelectorAll('.hardcoded-test');
+  // Remove previously injected dynamic cards
+  container.querySelectorAll('.dynamic-test').forEach(e=>e.remove());
+  approved.forEach(t=>{
+    const stars='★'.repeat(t.rating||5);
+    const card=document.createElement('div');
+    card.className='dynamic-test';
+    card.style.cssText='background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;border-top:2px solid var(--coral)';
+    card.innerHTML='<div style="font-size:22px;color:var(--yellow);margin-bottom:8px;letter-spacing:2px">'+stars+'</div><div style="font-size:28px;color:var(--coral);margin-bottom:10px">"</div><p style="color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:16px">'+t.message+'</p><div style="font-weight:600;font-size:13px">— '+t.name+'</div><div style="font-size:11px;color:var(--muted)">'+t.batch+'</div>';
+    container.appendChild(card);
+  });
+}
+
+// Load approved testimonials on page load
+window.addEventListener('load',()=>{renderPublicTestimonials();});
+
+</script>
+</body>
+</html>
